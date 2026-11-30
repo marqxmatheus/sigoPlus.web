@@ -22,6 +22,8 @@ type DefinicaoPdf = {
   larguras?: Record<number, { cellWidth: number }>
 }
 
+const ESPACAMENTO_FILTROS = 6
+
 function carregarLogo() {
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const imagem = new Image()
@@ -56,25 +58,25 @@ async function gerarPdf(definicao: DefinicaoPdf, dataEmissao: string) {
   documento.rect(0, 0, larguraPagina, 34, 'F')
   documento.addImage(logo, 'PNG', 14, 4, 26, 26)
   documento.setTextColor(255, 255, 255)
-  documento.setFontSize(18)
+  documento.setFontSize(20)
   documento.setFont('helvetica', 'bold')
   documento.text(definicao.titulo, 45, 15)
-  documento.setFontSize(9)
+  documento.setFontSize(10)
   documento.setFont('helvetica', 'normal')
   documento.setTextColor(210, 210, 215)
   documento.text(`Emitido em ${formatarDataOS(dataEmissao)}`, 45, 22)
 
   documento.setTextColor(30, 30, 34)
-  documento.setFontSize(9)
+  documento.setFontSize(11)
   documento.setFont('helvetica', 'bold')
   documento.text('Filtros utilizados', 14, 43)
   documento.setFont('helvetica', 'normal')
   definicao.filtros.forEach((filtro, indice) => {
-    documento.text(`• ${filtro}`, 14, 49 + indice * 5)
+    documento.text(`• ${filtro}`, 14, 49 + indice * ESPACAMENTO_FILTROS)
   })
 
   autoTable(documento, {
-    startY: 54 + definicao.filtros.length * 5,
+    startY: 54 + definicao.filtros.length * ESPACAMENTO_FILTROS,
     head: [definicao.cabecalho],
     body: definicao.linhas,
     theme: 'grid',
@@ -82,8 +84,8 @@ async function gerarPdf(definicao: DefinicaoPdf, dataEmissao: string) {
     showHead: 'everyPage',
     styles: {
       font: 'helvetica',
-      fontSize: 7.5,
-      cellPadding: 2.2,
+      fontSize: 9,
+      cellPadding: 3,
       lineColor: [215, 215, 220],
       lineWidth: 0.15,
       textColor: [35, 35, 39],
@@ -105,7 +107,7 @@ async function gerarPdf(definicao: DefinicaoPdf, dataEmissao: string) {
     documento.setDrawColor(210, 210, 215)
     documento.line(14, alturaPagina - 11, larguraPagina - 14, alturaPagina - 11)
     documento.setFont('helvetica', 'normal')
-    documento.setFontSize(8)
+    documento.setFontSize(9)
     documento.setTextColor(100, 100, 105)
     documento.text('SIGO+ — Sistema de Gestão de Oficina', 14, alturaPagina - 6)
     documento.text(
