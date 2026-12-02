@@ -463,7 +463,7 @@ export function Relatorios() {
               onClick={() => setAba(id)}
               className={`flex cursor-pointer items-center gap-4 rounded-md border p-4 text-left transition-colors ${
                 ativa
-                  ? 'border-primary bg-primary/10'
+                  ? 'border-primary bg-card'
                   : 'border-border bg-card hover:border-primary/60 hover:bg-surface'
               }`}
             >

@@ -29,7 +29,9 @@ export function Sidebar() {
   const [aberta, setAberta] = useState(true)
 
   return (
-    <aside className={`${aberta ? 'w-40' : 'w-12'} bg-surface transition-all`}>
+    <aside
+      className={`${aberta ? 'w-48' : 'w-12'} shrink-0 overflow-x-hidden bg-surface transition-[width] duration-200`}
+    >
       <button
         onClick={() => setAberta(!aberta)}
         aria-label={aberta ? 'Recolher menu' : 'Expandir menu'}
@@ -45,7 +47,7 @@ export function Sidebar() {
             to={rota}
             title={nome}
             className={({ isActive }) =>
-              `flex items-center gap-3 p-3 ${
+              `flex h-12 items-center gap-3 px-3 ${
                 isActive
                   ? 'bg-primary text-white'
                   : 'text-muted hover:bg-card hover:text-foreground'
@@ -53,7 +55,7 @@ export function Sidebar() {
             }
           >
             <Icone size={22} className="shrink-0" />
-            {aberta && <span>{nome}</span>}
+            {aberta && <span className="whitespace-nowrap">{nome}</span>}
           </NavLink>
         ))}
       </nav>
