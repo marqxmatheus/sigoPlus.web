@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 import {
   House,
   Users,
-  CarFront,
+  Motorbike,
   Wrench,
   Package,
   ChartNoAxesCombined,
@@ -19,7 +19,7 @@ const links = [
     icone: ClipboardList,
   },
   { nome: 'Clientes', rota: '/clientes', icone: Users },
-  { nome: 'Veículos', rota: '/veiculos', icone: CarFront },
+  { nome: 'Veículos', rota: '/veiculos', icone: Motorbike },
   { nome: 'Serviços', rota: '/servicos', icone: Wrench },
   { nome: 'Peças', rota: '/pecas', icone: Package },
   { nome: 'Relatórios', rota: '/relatorios', icone: ChartNoAxesCombined },

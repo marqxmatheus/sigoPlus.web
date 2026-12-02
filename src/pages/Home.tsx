@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
-  CarFront,
+  Motorbike,
   ChartNoAxesCombined,
   ClipboardList,
   Package,
@@ -26,7 +26,7 @@ const paginas = [
     nome: 'Veículos',
     descricao: 'Gerencie as motocicletas vinculadas aos clientes.',
     rota: '/veiculos',
-    icone: CarFront,
+    icone: Motorbike,
   },
   {
     nome: 'Serviços',

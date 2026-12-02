@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   AlertCircle,
   ArrowLeft,
-  CarFront,
+  Motorbike,
   LoaderCircle,
   Pencil,
 } from 'lucide-react'
@@ -159,7 +159,7 @@ function ErroAoCarregarVeiculo({
 function SemClientes() {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 rounded-md border border-border bg-card px-6 py-12 text-center">
-      <CarFront size={40} className="text-muted" aria-hidden="true" />
+      <Motorbike size={40} className="text-muted" aria-hidden="true" />
       <div>
         <p className="font-medium text-foreground">
           Cadastre um cliente primeiro
@@ -270,7 +270,7 @@ function FormularioVeiculo({
               className="shrink-0 text-primary"
             />
           ) : (
-            <CarFront
+            <Motorbike
               size={28}
               aria-hidden="true"
               className="shrink-0 text-primary"

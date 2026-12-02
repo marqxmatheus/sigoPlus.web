@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   AlertCircle,
-  CarFront,
+  Motorbike,
   CircleCheck,
   LoaderCircle,
   Pencil,
@@ -112,7 +112,7 @@ export function Veiculos() {
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-3">
-            <CarFront aria-hidden="true" className="text-primary" />
+            <Motorbike aria-hidden="true" className="text-primary" />
             <h1 className="text-2xl font-bold text-foreground">Veículos</h1>
           </div>
           {!carregando && !possuiErro && (
@@ -205,7 +205,7 @@ export function Veiculos() {
 
       {!carregando && !possuiErro && veiculos.length === 0 && (
         <div className="flex flex-col items-center justify-center gap-3 rounded-md border border-border bg-card px-6 py-16 text-center">
-          <CarFront size={40} className="text-muted" aria-hidden="true" />
+          <Motorbike size={40} className="text-muted" aria-hidden="true" />
           <div>
             <p className="font-medium text-foreground">
               Nenhum veículo cadastrado
@@ -231,7 +231,7 @@ export function Veiculos() {
         veiculos.length > 0 &&
         veiculosFiltrados.length === 0 && (
           <div className="flex flex-col items-center justify-center gap-3 rounded-md border border-border bg-card px-6 py-12 text-center">
-            <CarFront size={40} className="text-muted" aria-hidden="true" />
+            <Motorbike size={40} className="text-muted" aria-hidden="true" />
             <div>
               <p className="font-medium text-foreground">
                 Nenhum veículo encontrado

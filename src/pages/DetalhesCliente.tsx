@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import {
   AlertCircle,
   ArrowLeft,
-  CarFront,
+  Motorbike,
   CircleCheck,
   LoaderCircle,
   Pencil,
@@ -170,7 +170,7 @@ export function DetalhesCliente() {
 
       <div>
         <div className="mb-4 flex items-center gap-3">
-          <CarFront className="text-primary" aria-hidden="true" />
+          <Motorbike className="text-primary" aria-hidden="true" />
           <div>
             <h2 className="text-xl font-semibold text-foreground">Veículos</h2>
             <p className="text-sm text-muted">
@@ -184,7 +184,7 @@ export function DetalhesCliente() {
 
         {veiculos.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 rounded-md border border-border bg-card px-6 py-10 text-center">
-            <CarFront size={36} className="text-muted" aria-hidden="true" />
+            <Motorbike size={36} className="text-muted" aria-hidden="true" />
             <div>
               <p className="font-medium text-foreground">
                 Nenhum veículo cadastrado
