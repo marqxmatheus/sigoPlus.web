@@ -6,6 +6,8 @@ type ModalConfirmacaoExclusaoProps = {
   titulo: string
   descricao: ReactNode
   excluindo?: boolean
+  textoConfirmar?: string
+  textoConfirmando?: string
   onCancelar: () => void
   onConfirmar: () => void
 }
@@ -15,6 +17,8 @@ export function ModalConfirmacaoExclusao({
   titulo,
   descricao,
   excluindo = false,
+  textoConfirmar = 'Excluir',
+  textoConfirmando = 'Excluindo...',
   onCancelar,
   onConfirmar,
 }: ModalConfirmacaoExclusaoProps) {
@@ -139,7 +143,7 @@ export function ModalConfirmacaoExclusao({
             ) : (
               <Trash2 size={18} aria-hidden="true" />
             )}
-            {excluindo ? 'Excluindo...' : 'Excluir'}
+            {excluindo ? textoConfirmando : textoConfirmar}
           </button>
         </div>
       </div>

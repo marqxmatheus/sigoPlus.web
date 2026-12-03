@@ -91,7 +91,10 @@ export function CadastroVeiculo() {
     )
   }
 
-  const clientes = clientesQuery.data ?? []
+  const clientes = (clientesQuery.data ?? []).filter(
+    (cliente) =>
+      cliente.ativo || cliente.id === veiculoQuery.data?.cliente_id,
+  )
   const clienteIdDeOrigem = searchParams.get('clienteId') ?? ''
   const clienteDeOrigemValido = clientes.some(
     (cliente) => String(cliente.id) === clienteIdDeOrigem,

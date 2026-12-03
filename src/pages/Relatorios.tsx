@@ -695,6 +695,7 @@ export function Relatorios() {
                 {clientesQuery.data?.map((cliente) => (
                   <option key={cliente.id} value={cliente.id}>
                     {cliente.nome}
+                    {cliente.ativo ? '' : ' (inativo)'}
                   </option>
                 ))}
               </select>

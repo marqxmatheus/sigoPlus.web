@@ -5,6 +5,7 @@ export type Cliente = {
   telefone: string
   email: string
   endereco: string
+  ativo: boolean
   created_at: string
   updated_at: string
 }

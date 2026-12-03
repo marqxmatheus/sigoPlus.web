@@ -106,26 +106,30 @@ export function DetalhesCliente() {
                 {cliente.nome}
               </h1>
             </div>
-            <p className="mt-1 text-sm text-muted">Detalhes do cliente</p>
+            <p className="mt-1 text-sm text-muted">
+              {cliente.ativo ? 'Cliente ativo' : 'Cliente inativo'}
+            </p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <Link
-            to={`/clientes/${cliente.id}/editar`}
-            className="flex items-center justify-center gap-2 rounded-md bg-border px-4 py-2.5 font-medium text-white transition-colors hover:bg-muted"
-          >
-            <Pencil size={18} aria-hidden="true" />
-            Editar cliente
-          </Link>
-          <Link
-            to={`/veiculos/cadastro?clienteId=${cliente.id}`}
-            className="flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 font-medium text-white transition-colors hover:bg-primary-dark"
-          >
-            <Plus size={19} aria-hidden="true" />
-            Cadastrar veículo
-          </Link>
-        </div>
+        {cliente.ativo && (
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <Link
+              to={`/clientes/${cliente.id}/editar`}
+              className="flex items-center justify-center gap-2 rounded-md bg-border px-4 py-2.5 font-medium text-white transition-colors hover:bg-muted"
+            >
+              <Pencil size={18} aria-hidden="true" />
+              Editar cliente
+            </Link>
+            <Link
+              to={`/veiculos/cadastro?clienteId=${cliente.id}`}
+              className="flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 font-medium text-white transition-colors hover:bg-primary-dark"
+            >
+              <Plus size={19} aria-hidden="true" />
+              Cadastrar veículo
+            </Link>
+          </div>
+        )}
       </header>
 
       {mensagem && (

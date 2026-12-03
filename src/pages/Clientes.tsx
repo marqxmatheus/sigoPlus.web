@@ -20,7 +20,15 @@ import type { Cliente } from '../types/cliente'
 import { formatarCpfCnpj } from '../utils/formatters'
 import { correspondeABusca } from '../utils/search'
 
-const colunas = ['Nome', 'CPF/CNPJ', 'Telefone', 'E-mail', 'Endereço', 'Ações']
+const colunas = [
+  'Nome',
+  'CPF/CNPJ',
+  'Telefone',
+  'E-mail',
+  'Endereço',
+  'Situação',
+  'Ações',
+]
 
 type LocationState = {
   mensagem?: string
@@ -83,7 +91,7 @@ export function Clientes() {
     try {
       await excluirCliente(cliente.id)
       await queryClient.invalidateQueries({ queryKey: ['clientes'] })
-      setMensagem('Cliente excluído com sucesso.')
+      setMensagem('Cliente inativado com sucesso.')
     } catch (erro) {
       setErroExclusao(getApiErrorMessage(erro))
     } finally {
@@ -270,6 +278,17 @@ export function Clientes() {
                     <td className="whitespace-nowrap px-5 py-4 text-muted">
                       {cliente.endereco || '—'}
                     </td>
+                    <td className="whitespace-nowrap px-5 py-4">
+                      <span
+                        className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
+                          cliente.ativo
+                            ? 'bg-success/15 text-success'
+                            : 'bg-danger/15 text-danger'
+                        }`}
+                      >
+                        {cliente.ativo ? 'Ativo' : 'Inativo'}
+                      </span>
+                    </td>
                     <td className="sticky right-0 z-10 w-px border-l border-border bg-card px-5 py-4 text-right whitespace-nowrap transition-colors group-hover:bg-surface">
                       <div className="flex items-center justify-end gap-1">
                         <Link
@@ -280,25 +299,28 @@ export function Clientes() {
                         >
                           <Eye size={18} aria-hidden="true" />
                         </Link>
-                        <Link
-                          to={`/clientes/${cliente.id}/editar`}
-                          aria-label={`Editar cliente ${cliente.nome}`}
-                          title="Editar cliente"
-                          className="inline-flex rounded-md bg-primary p-2 text-white transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                        >
-                          <Pencil size={18} aria-hidden="true" />
-                        </Link>
-                        <button
-                          type="button"
-                          aria-label={`Excluir cliente ${cliente.nome}`}
-                          title="Excluir cliente"
-                          disabled={clienteExcluindoId !== null}
-                          onClick={() => {
-                            setErroExclusao(null)
-                            setClienteParaExcluir(cliente)
-                          }}
-                          className="inline-flex cursor-pointer rounded-md bg-danger p-2 text-white transition-colors hover:bg-danger-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:cursor-not-allowed disabled:opacity-50"
-                        >
+                        {cliente.ativo && (
+                          <Link
+                            to={`/clientes/${cliente.id}/editar`}
+                            aria-label={`Editar cliente ${cliente.nome}`}
+                            title="Editar cliente"
+                            className="inline-flex rounded-md bg-primary p-2 text-white transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                          >
+                            <Pencil size={18} aria-hidden="true" />
+                          </Link>
+                        )}
+                        {cliente.ativo && (
+                          <button
+                            type="button"
+                            aria-label={`Excluir cliente ${cliente.nome}`}
+                            title="Inativar cliente"
+                            disabled={clienteExcluindoId !== null}
+                            onClick={() => {
+                              setErroExclusao(null)
+                              setClienteParaExcluir(cliente)
+                            }}
+                            className="inline-flex cursor-pointer rounded-md bg-danger p-2 text-white transition-colors hover:bg-danger-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:cursor-not-allowed disabled:opacity-50"
+                          >
                           {clienteExcluindoId === cliente.id ? (
                             <LoaderCircle
                               size={18}
@@ -308,7 +330,8 @@ export function Clientes() {
                           ) : (
                             <Trash2 size={18} aria-hidden="true" />
                           )}
-                        </button>
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -321,22 +344,24 @@ export function Clientes() {
 
       <ModalConfirmacaoExclusao
         aberto={clienteParaExcluir !== null}
-        titulo="Excluir cliente"
+        titulo="Inativar cliente"
+        textoConfirmar="Inativar"
+        textoConfirmando="Inativando..."
         excluindo={clienteExcluindoId !== null}
         onCancelar={() => setClienteParaExcluir(null)}
         onConfirmar={confirmarExclusao}
         descricao={
           <div className="space-y-2">
             <p>
-              Tem certeza que deseja excluir o cliente{' '}
+              Tem certeza que deseja inativar o cliente{' '}
               <strong className="text-foreground">
                 {clienteParaExcluir?.nome}
               </strong>
               ?
             </p>
             <p className="text-sm">
-              Os dados pessoais serão apagados e esta ação não poderá ser
-              desfeita.
+              Os dados permanecem na lista. O cliente deixa de aparecer em
+              novos cadastros.
             </p>
           </div>
         }

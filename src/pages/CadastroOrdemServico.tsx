@@ -84,7 +84,7 @@ export function CadastroOrdemServico() {
     )
   }
 
-  const clientes = clientesQuery.data ?? []
+  const clientes = (clientesQuery.data ?? []).filter((cliente) => cliente.ativo)
 
   if (clientes.length === 0) {
     return (
